@@ -14,23 +14,33 @@
 (function () {
   'use strict';
 
+  const PLAY_ICON_SRC = encodeURI('assets/icons.png');
+  const PAUSE_ICON_SRC = encodeURI('assets/icon 2.png');
+
   // =========================================================================
-  // COMIC PAGES MANIFEST (8 PAGES TOTAL)
+  // COMIC PAGES MANIFEST
   // =========================================================================
   const PAGES = [
+    {
+      id: 'cover-poster',
+      label: 'Cover',
+      fullBleed: true,
+      panels: [{ type: 'image', src: 'assets/cover poster sans serif.jpg' }]
+    },
     {
       id: 'cover',
       label: 'Page 1',
       fullBleed: true,
-      panels: [{ type: 'video', src: 'assets/cover page.mp4', loop: true }]
+      panels: [{ type: 'video', src: 'assets/cover page 2.mp4', loop: true }]
     },
     {
       id: 'page-1b',
       label: 'Page 2',
+      comicP1: true,
       panels: [
-        { type: 'video', src: 'assets/with_border.mp4', flex: 5.0, loop: true },
-        { type: 'video', src: 'assets/page_not_trans.mp4', flex: 7.5, loop: true },
-        { type: 'video', src: 'assets/version 4.mp4', flex: 14.0, loop: true }
+        { type: 'video', src: 'assets/page 1 panel 1.mp4', flex: 5.0, loop: true },
+        { type: 'video', src: 'assets/page 1 panel 2.mp4', flex: 7.5, loop: true },
+        { type: 'video', src: 'assets/Page 1 panel 3.mp4', flex: 14.0, loop: true }
       ]
     },
     {
@@ -267,9 +277,12 @@
     register(video, btn, pageIndex, encodedSrc) {
       video.pause();
 
+      const iconImg = btn.querySelector('.play-btn-icon');
       const syncUI = () => {
         const playing = !video.paused && !video.ended;
-        btn.textContent = playing ? '❚❚' : '▶';
+        if (iconImg) {
+          iconImg.src = playing ? PAUSE_ICON_SRC : PLAY_ICON_SRC;
+        }
         btn.classList.toggle('is-playing', playing);
         btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
       };
@@ -362,10 +375,17 @@
         }
       };
 
-      // On very first boot, load ONLY Page 1 first so it appears fast, then prefetch Page 2 & 3
+      // On very first boot, load Page 0 immediately so the cover appears instantly, then prefetch neighbors
       if (!this.initialReady && activeIndex === 0) {
         this.initialReady = true;
+        this.imageEntries
+          .filter((im) => im.pageIndex === 0)
+          .forEach((im) => this.ensureImageSrc(im.img, im.src));
         const firstEntries = this.entries.filter((e) => e.pageIndex === 0);
+        if (!firstEntries.length) {
+          loadNeighbors();
+          return;
+        }
         firstEntries.forEach((e) => this.ensureVideoSrc(e.video, e.src, 'auto'));
         let triggered = false;
         const kickNeighbors = () => {
@@ -414,8 +434,13 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'panel-play-btn';
-    btn.textContent = '▶';
     btn.setAttribute('aria-label', 'Play video');
+    const iconImg = document.createElement('img');
+    iconImg.className = 'play-btn-icon';
+    iconImg.src = PLAY_ICON_SRC;
+    iconImg.alt = '';
+    iconImg.draggable = false;
+    btn.appendChild(iconImg);
 
     videoCtrl.register(video, btn, pageIndex, encodedSrc);
     return { video, btn };
@@ -741,8 +766,13 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'panel-play-btn';
-    btn.textContent = '▶';
     btn.setAttribute('aria-label', 'Play video');
+    const iconImg = document.createElement('img');
+    iconImg.className = 'play-btn-icon';
+    iconImg.src = PLAY_ICON_SRC;
+    iconImg.alt = '';
+    iconImg.draggable = false;
+    btn.appendChild(iconImg);
 
     let currentSeq = 0;
     let hasFinishedCurrent = false;
@@ -761,7 +791,7 @@
       const syncBtn = () => {
         if (i !== currentSeq) return;
         const playing = !video.paused && !video.ended;
-        btn.textContent = playing ? '❚❚' : '▶';
+        iconImg.src = playing ? PAUSE_ICON_SRC : PLAY_ICON_SRC;
         btn.classList.toggle('is-playing', playing);
         btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play next video');
       };
@@ -960,10 +990,14 @@
         sheet.className =
           'a3-sheet' +
           (pageSpec.fullBleed ? ' full-bleed' : '') +
+          (pageSpec.comicP1 ? ' comic-p1-sheet' : '') +
           (pageSpec.fitPanels ? ' fit-panels-sheet' : '');
 
         const container = document.createElement('div');
-        container.className = 'panels-container' + (pageSpec.fitPanels ? ' fit-panels' : '');
+        container.className =
+          'panels-container' +
+          (pageSpec.comicP1 ? ' comic-p1-panels' : '') +
+          (pageSpec.fitPanels ? ' fit-panels' : '');
         pageSpec.panels.forEach((p) => {
           container.appendChild(createMediaPanel(p, idx, videoCtrl));
         });
