@@ -25,13 +25,13 @@
       id: 'cover-poster',
       label: 'Cover',
       fullBleed: true,
-      panels: [{ type: 'image', src: 'assets/cover poster sans serif.jpg' }]
+      panels: [{ type: 'image', src: 'assets/cover poster high res.png' }]
     },
     {
       id: 'cover',
       label: 'Page 1',
       fullBleed: true,
-      panels: [{ type: 'video', src: 'assets/cover page 2.mp4', loop: true }]
+      panels: [{ type: 'video', src: 'assets/cover page noon.mp4', loop: true }]
     },
     {
       id: 'page-1b',
@@ -1213,6 +1213,7 @@
       this.activeCorner = corner;
       let hasMoved = false;
 
+      this.dragStartX = clientX - this.pageRect.left;
       this.dragPos = {
         x: clientX - this.pageRect.left,
         y: clientY - this.pageRect.top
@@ -1284,31 +1285,73 @@
       elem.addEventListener('touchstart', onStart, { passive: false });
     }
 
-    // Also allow grabbing the outer 22px right/left edge of the page to peel manually
+    // Allow swiping right-to-left or left-to-right from ANY part of the entire page
     bindEdgeManualDrag() {
-      const onEdgeStart = (e) => {
+      let pending = false;
+      let startX = 0;
+      let startY = 0;
+
+      const cancelPending = () => {
+        pending = false;
+        window.removeEventListener('mousemove', onPendingMove);
+        window.removeEventListener('mouseup', cancelPending);
+        window.removeEventListener('touchmove', onPendingMove);
+        window.removeEventListener('touchend', cancelPending);
+        window.removeEventListener('touchcancel', cancelPending);
+      };
+
+      const onPendingMove = (ev) => {
+        if (!pending || this.isDragging || this.animId) {
+          cancelPending();
+          return;
+        }
+        const m = ev.touches ? ev.touches[0] : ev;
+        const dx = m.clientX - startX;
+        const dy = m.clientY - startY;
+
+        // Ignore vertical scrolls (e.g. Page 9 scroll-up)
+        if (Math.abs(dy) > 16 && Math.abs(dy) > Math.abs(dx)) {
+          cancelPending();
+          return;
+        }
+
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const H = this.pageRect.height;
+          const relY = startY - this.pageRect.top;
+          const goingForward = dx < 0;
+          const corner = goingForward
+            ? (relY < H * 0.4 ? 'tr' : 'br')
+            : (relY < H * 0.4 ? 'tl' : 'bl');
+
+          cancelPending();
+          if (!this.canTurn(corner)) return;
+          if (ev.cancelable) ev.preventDefault();
+          this.startManualDrag(corner, m.clientX, m.clientY);
+        }
+      };
+
+      const onPageStart = (e) => {
         if (this.isDragging || this.animId) return;
         if (e.touches && e.touches.length !== 1) return;
+        if (e.target && e.target.closest && e.target.closest('.swipe-panel-box')) return;
+
         const pt = e.touches ? e.touches[0] : e;
         if (this.isOverInteractiveControl(pt.clientX, pt.clientY)) return;
 
         this.updateSize();
-        const relX = pt.clientX - this.pageRect.left;
-        const relY = pt.clientY - this.pageRect.top;
-        const W = this.pageRect.width;
-        const H = this.pageRect.height;
+        pending = true;
+        startX = pt.clientX;
+        startY = pt.clientY;
 
-        if (relX >= W - 22 && this.canTurn('br')) {
-          e.preventDefault();
-          this.startManualDrag(relY < H * 0.4 ? 'tr' : 'br', pt.clientX, pt.clientY);
-        } else if (relX <= 22 && this.canTurn('bl')) {
-          e.preventDefault();
-          this.startManualDrag(relY < H * 0.4 ? 'tl' : 'bl', pt.clientX, pt.clientY);
-        }
+        window.addEventListener('mousemove', onPendingMove);
+        window.addEventListener('mouseup', cancelPending);
+        window.addEventListener('touchmove', onPendingMove, { passive: false });
+        window.addEventListener('touchend', cancelPending);
+        window.addEventListener('touchcancel', cancelPending);
       };
 
-      this.book.addEventListener('mousedown', onEdgeStart);
-      this.book.addEventListener('touchstart', onEdgeStart, { passive: false });
+      this.book.addEventListener('mousedown', onPageStart);
+      this.book.addEventListener('touchstart', onPageStart, { passive: true });
     }
 
     renderTurn() {
@@ -1420,8 +1463,11 @@
     finishDrag() {
       const W = this.pageRect.width;
       const mx = this.dragPos.x;
+      const dx = mx - (this.dragStartX || mx);
       const isForward = this.activeCorner === 'br' || this.activeCorner === 'tr';
-      const shouldTurn = isForward ? mx < W * 0.56 : mx > W * 0.44;
+      const shouldTurn = isForward
+        ? (mx < W * 0.58 || dx < -36)
+        : (mx > W * 0.42 || dx > 36);
 
       if (shouldTurn) {
         this.animateFullFlip(this.currentIndex + (isForward ? 1 : -1));
