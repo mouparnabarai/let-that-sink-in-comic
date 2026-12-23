@@ -118,15 +118,15 @@ html, body {
   gap: 2.2%;
 }
 
-/* Third page: 0.2cm L/R margins (0.95%), equal T/B margins, 0.35cm equal panel gaps (1.18%) */
+/* Third page: 0.4cm L/R margins (1.90%), equal T/B margins, 0.3cm equidistant panel gaps (1.01%) */
 .a3-sheet.comic-p1-sheet {
-  padding: 2% 0.95%;
+  padding: 2.6% 1.9%;
 }
 
 .panels-container.comic-p1-panels {
   align-items: center;
   justify-content: center;
-  gap: 1.18%;
+  gap: 1.01%;
 }
 
 .panels-container.comic-p1-panels .panel-box {
