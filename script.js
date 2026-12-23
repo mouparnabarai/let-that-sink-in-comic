@@ -38,7 +38,7 @@
       label: 'Page 2',
       comicP1: true,
       panels: [
-        { type: 'video', src: 'assets/page 1 panel 1.mp4', flex: 5.0, loop: true },
+        { type: 'video', src: 'assets/page 1 panel 1.mp4', flex: 4.2, loop: true },
         { type: 'video', src: 'assets/page 1 panel 2.mp4', flex: 7.5, loop: true },
         { type: 'video', src: 'assets/Page 1 panel 3.mp4', flex: 14.0, loop: true }
       ]
