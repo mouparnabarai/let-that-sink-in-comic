@@ -45,12 +45,12 @@
     },
     {
       id: 'page-2',
-      label: 'Page 3',
-      fitPanels: true,
+      label: 'Page 4',
+      comicP2: true,
       panels: [
-        { type: 'video', src: 'assets/page 2.1.mp4', flex: 15, aspectRatio: '3508 / 1500', loop: true },
-        { type: 'video', src: 'assets/page 2.2.mp4', flex: 23, aspectRatio: '3508 / 2300', loop: true },
-        { type: 'video', src: 'assets/page 2.3.mp4', flex: 18, aspectRatio: '3508 / 1800', loop: true }
+        { type: 'video', src: 'assets/page 2 panel 1.mp4', flex: 435, loop: true },
+        { type: 'video', src: 'assets/page 2 panel 2.mp4', flex: 612, loop: true },
+        { type: 'video', src: 'assets/page 2 panel 3.mp4', flex: 472, loop: true }
       ]
     },
     {
@@ -991,12 +991,14 @@
           'a3-sheet' +
           (pageSpec.fullBleed ? ' full-bleed' : '') +
           (pageSpec.comicP1 ? ' comic-p1-sheet' : '') +
+          (pageSpec.comicP2 ? ' comic-p2-sheet' : '') +
           (pageSpec.fitPanels ? ' fit-panels-sheet' : '');
 
         const container = document.createElement('div');
         container.className =
           'panels-container' +
           (pageSpec.comicP1 ? ' comic-p1-panels' : '') +
+          (pageSpec.comicP2 ? ' comic-p2-panels' : '') +
           (pageSpec.fitPanels ? ' fit-panels' : '');
         pageSpec.panels.forEach((p) => {
           container.appendChild(createMediaPanel(p, idx, videoCtrl));

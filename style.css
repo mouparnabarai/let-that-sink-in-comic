@@ -139,6 +139,19 @@ html, body {
   object-fit: cover;
 }
 
+/* Fourth page: same 0.325cm L/R margins (1.55%) and 0.25cm equidistant gaps (0.84%) as Page 3 */
+.a3-sheet.comic-p2-sheet {
+  padding: 2.2% 1.55%;
+}
+
+.panels-container.comic-p2-panels {
+  gap: 0.84%;
+}
+
+.panels-container.comic-p2-panels .panel-video {
+  object-fit: cover;
+}
+
 /* Uncropped proportional 3-panel layout (for pages whose panels total > A3 height, e.g. Page 3 & Page 13) */
 .a3-sheet.fit-panels-sheet {
   padding: 3.4% 4.2%;
