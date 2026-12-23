@@ -427,7 +427,7 @@ html, body {
 .panel-play-btn {
   position: absolute;
   bottom: 10px;
-  left: calc(10px + 0.2cm);
+  left: calc(10px + 0.4cm);
   right: auto;
   width: 0.5cm;
   height: 0.5cm;
@@ -473,7 +473,7 @@ html, body {
 .page8-stage .panel-play-btn,
 .page9-stage .panel-play-btn {
   bottom: 12px;
-  left: calc(34px + 0.2cm);
+  left: calc(34px + 0.4cm);
   right: auto;
 }
 
