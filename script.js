@@ -31,7 +31,7 @@
       id: 'cover',
       label: 'Page 1',
       fullBleed: true,
-      panels: [{ type: 'video', src: 'assets/cover page noon.mp4', loop: true }]
+      panels: [{ type: 'video', src: 'assets/cover page frame out.mp4', loop: true }]
     },
     {
       id: 'page-1b',
