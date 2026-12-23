@@ -124,10 +124,18 @@ html, body {
 }
 
 .panels-container.comic-p1-panels {
+  align-items: center;
+  justify-content: center;
   gap: 0.17%;
 }
 
-.panels-container.comic-p1-panels .panel-box:first-child .panel-video {
+.panels-container.comic-p1-panels .panel-box {
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.panels-container.comic-p1-panels .panel-video {
   object-fit: contain;
 }
 
