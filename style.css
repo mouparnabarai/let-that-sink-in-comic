@@ -118,9 +118,9 @@ html, body {
   gap: 2.2%;
 }
 
-/* Third page: exact 0.65cm L/R margins (3.1%), equal T/B margins, exact 0.25cm equidistant gaps (0.84%) */
+/* Third page: exact 0.325cm L/R margins (1.55%), equal T/B margins, exact 0.25cm equidistant gaps (0.84%) */
 .a3-sheet.comic-p1-sheet {
-  padding: 0 3.1%;
+  padding: 0 1.55%;
 }
 
 .panels-container.comic-p1-panels {
