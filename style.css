@@ -118,25 +118,25 @@ html, body {
   gap: 2.2%;
 }
 
-/* Third page: 0.4cm L/R margins (1.90%), equal T/B margins, 0.3cm equidistant panel gaps (1.01%) */
+/* Third page: exact 1.3cm L/R margins (6.19%), equal T/B margins, exact 0.25cm equidistant gaps (0.84%) */
 .a3-sheet.comic-p1-sheet {
-  padding: 2.6% 1.9%;
+  padding: 0 6.19%;
 }
 
 .panels-container.comic-p1-panels {
   align-items: center;
   justify-content: center;
-  gap: 1.01%;
+  gap: 0.84%;
 }
 
 .panels-container.comic-p1-panels .panel-box {
-  width: auto;
-  max-width: 100%;
-  min-height: 0;
+  flex: 0 0 auto !important;
+  width: 100%;
+  height: auto;
 }
 
 .panels-container.comic-p1-panels .panel-video {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 /* Uncropped proportional 3-panel layout (for pages whose panels total > A3 height, e.g. Page 3 & Page 13) */
@@ -427,7 +427,7 @@ html, body {
 .panel-play-btn {
   position: absolute;
   bottom: 10px;
-  left: 10px;
+  left: calc(10px + 0.2cm);
   right: auto;
   width: 0.5cm;
   height: 0.5cm;
@@ -473,7 +473,7 @@ html, body {
 .page8-stage .panel-play-btn,
 .page9-stage .panel-play-btn {
   bottom: 12px;
-  left: 34px;
+  left: calc(34px + 0.2cm);
   right: auto;
 }
 
