@@ -139,6 +139,12 @@ html, body {
   object-fit: cover;
 }
 
+/* Page 4, Panel 2: +0.05cm size and +0.05cm shift right (0.24% on 21cm) */
+.page-layer[data-page-index="3"] .panel-box:nth-child(2) {
+  width: 100.24%;
+  transform: translateX(0.24%);
+}
+
 /* Fourth page: margin reduced by 0.2cm -> 0.125cm (0.60%), 0.25cm equidistant gaps (0.84%) */
 .a3-sheet.comic-p4-sheet {
   padding: 0.6% 0.6%;
