@@ -46,23 +46,24 @@
     {
       id: 'page-2',
       label: 'Page 4',
-      comicP4: true,
+      comicP1: true,
       panels: [
-        { type: 'video', src: 'assets/page 2 panel 1.mp4', flex: 824, loop: true },
-        { type: 'video', src: 'assets/page 2 panel 2.mp4', flex: 1158, loop: true },
-        { type: 'video', src: 'assets/page 2 panel 3.mp4', flex: 896, loop: true }
+        { type: 'video', src: 'assets/page 2 panel 1.mp4', flex: 718, aspectRatio: '1922 / 718', loop: true },
+        { type: 'video', src: 'assets/page 2 panel 2.mp4', flex: 1018, aspectRatio: '1920 / 1018', loop: true },
+        { type: 'video', src: 'assets/page 2 panel 3.mp4', flex: 782, aspectRatio: '1920 / 782', loop: true }
       ]
     },
     {
       id: 'page-3',
       label: 'Page 5',
-      comicP5: true,
+      comicP1: true,
       panels: [
-        { type: 'video', src: 'assets/Page 3 panel 1.mp4', flex: 876, loop: true },
-        { type: 'image', src: 'assets/page 3 panel 2.png', flex: 864 },
+        { type: 'video', src: 'assets/Page 3 panel 1.mp4', flex: 876, aspectRatio: '1920 / 876', loop: true },
+        { type: 'image', src: 'assets/page 3 panel 2.png', flex: 719, aspectRatio: '1920 / 719' },
         {
           type: 'swipe-panel',
-          flex: 999,
+          flex: 885,
+          aspectRatio: '1920 / 885',
           frameSrc: 'assets/page 3 panel 3frame.png',
           slides: [
             { type: 'video', src: 'assets/page 3 panel grandma.mp4', loop: true },
