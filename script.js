@@ -55,17 +55,19 @@
     },
     {
       id: 'page-3',
-      label: 'Page 3',
+      label: 'Page 5',
+      comicP2: true,
       panels: [
-        { type: 'video', src: 'assets/page 3.1.mp4', flex: 17, loop: true },
-        { type: 'image', src: 'assets/page 3.2.png', flex: 16 },
+        { type: 'video', src: 'assets/Page 3 panel 1.mp4', flex: 876, aspectRatio: '1920 / 876', loop: true },
+        { type: 'image', src: 'assets/page 3 panel 2.png', flex: 864, aspectRatio: '1920 / 864' },
         {
           type: 'swipe-panel',
-          flex: 17,
-          frameSrc: 'assets/page 3.3 frame.png',
+          flex: 1080,
+          aspectRatio: '1920 / 1080',
+          frameSrc: 'assets/page 3 panel 3frame.png',
           slides: [
-            { type: 'video', src: 'assets/page 3.3.2.mp4', loop: true },
-            { type: 'video', src: 'assets/page 3.3.1.mp4', loop: true }
+            { type: 'video', src: 'assets/page 3 panel grandma.mp4', loop: true },
+            { type: 'video', src: 'assets/page 3 panel girl.mp4', loop: true }
           ]
         }
       ]
@@ -453,6 +455,7 @@
     const box = document.createElement('div');
     box.className = 'panel-box swipe-panel-box';
     if (panelSpec.flex) box.style.flex = String(panelSpec.flex);
+    if (panelSpec.aspectRatio) box.style.aspectRatio = panelSpec.aspectRatio;
 
     const track = document.createElement('div');
     track.className = 'swipe-track';
