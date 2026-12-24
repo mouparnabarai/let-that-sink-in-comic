@@ -48,9 +48,9 @@
       label: 'Page 4',
       comicP2: true,
       panels: [
-        { type: 'video', src: 'assets/page 2 panel 1.mp4', flex: 435, loop: true },
-        { type: 'video', src: 'assets/page 2 panel 2.mp4', flex: 612, loop: true },
-        { type: 'video', src: 'assets/page 2 panel 3.mp4', flex: 472, loop: true }
+        { type: 'video', src: 'assets/page 2 panel 1.mp4', flex: 836, aspectRatio: '1920 / 836', loop: true },
+        { type: 'video', src: 'assets/page 2 panel 2.mp4', flex: 1176, aspectRatio: '1920 / 1176', loop: true },
+        { type: 'video', src: 'assets/page 2 panel 3.mp4', flex: 906, aspectRatio: '1920 / 906', loop: true }
       ]
     },
     {
