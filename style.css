@@ -139,25 +139,27 @@ html, body {
   object-fit: cover;
 }
 
-/* Fourth page: exact 1.3cm L/R margins (6.19%), uncropped panels, 0.25cm equidistant gaps (0.84%) */
+/* Fourth & Fifth pages: 0.65cm L/R margins (3.1%), equal T/B margins, 0.25cm equidistant gaps (0.84%) */
 .a3-sheet.comic-p2-sheet {
-  padding: 0 6.19%;
+  padding: 1.8% 3.1%;
 }
 
 .panels-container.comic-p2-panels {
-  align-items: center;
-  justify-content: center;
   gap: 0.84%;
 }
 
 .panels-container.comic-p2-panels .panel-box {
-  flex: 0 0 auto !important;
   width: 100%;
-  height: auto;
+  min-height: 0;
 }
 
-.panels-container.comic-p2-panels .panel-video {
+.panels-container.comic-p2-panels .panel-video,
+.panels-container.comic-p2-panels .panel-image {
   object-fit: contain;
+}
+
+.panels-container.comic-p2-panels .swipe-slide .panel-video {
+  object-fit: cover;
 }
 
 /* Uncropped proportional 3-panel layout (for pages whose panels total > A3 height, e.g. Page 3 & Page 13) */
