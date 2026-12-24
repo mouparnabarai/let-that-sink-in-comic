@@ -139,9 +139,14 @@ html, body {
   object-fit: cover;
 }
 
-/* Fourth & Fifth pages: same 0.325cm L/R margins (1.55%), equal T/B margins, and 0.25cm equidistant gaps (0.84%) as Page 3 */
-.a3-sheet.comic-p2-sheet {
-  padding: 1.55% 1.55%;
+/* Fourth page: margin reduced by 0.2cm -> 0.125cm (0.60%), 0.25cm equidistant gaps (0.84%) */
+.a3-sheet.comic-p4-sheet {
+  padding: 0.6% 0.6%;
+}
+
+/* Fifth page: margin reduced by 0.1cm -> 0.225cm (1.07%), 0.25cm equidistant gaps (0.84%) */
+.a3-sheet.comic-p5-sheet {
+  padding: 1.07% 1.07%;
 }
 
 .panels-container.comic-p2-panels {
@@ -227,6 +232,15 @@ html, body {
   cursor: grabbing;
 }
 
+.swipe-viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(0.6% 4.1% 0.8% 4.1%);
+}
+
 .swipe-track {
   display: flex;
   width: 200%;
@@ -246,8 +260,8 @@ html, body {
   flex: 0 0 50%;
   height: 100%;
   overflow: hidden;
-  padding: 1.4% 1.4%;
-  background: #ffffff;
+  padding: 0;
+  background: transparent;
 }
 
 .swipe-slide .panel-video {

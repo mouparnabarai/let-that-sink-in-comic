@@ -46,7 +46,7 @@
     {
       id: 'page-2',
       label: 'Page 4',
-      comicP2: true,
+      comicP4: true,
       panels: [
         { type: 'video', src: 'assets/page 2 panel 1.mp4', flex: 824, loop: true },
         { type: 'video', src: 'assets/page 2 panel 2.mp4', flex: 1158, loop: true },
@@ -56,7 +56,7 @@
     {
       id: 'page-3',
       label: 'Page 5',
-      comicP2: true,
+      comicP5: true,
       panels: [
         { type: 'video', src: 'assets/Page 3 panel 1.mp4', flex: 876, loop: true },
         { type: 'image', src: 'assets/page 3 panel 2.png', flex: 864 },
@@ -476,7 +476,11 @@
     frame.alt = '';
     frame.draggable = false;
 
-    box.appendChild(track);
+    const viewport = document.createElement('div');
+    viewport.className = 'swipe-viewport';
+    viewport.appendChild(track);
+
+    box.appendChild(viewport);
     box.appendChild(frame);
 
     let currentSlide = 0;
@@ -993,14 +997,15 @@
           'a3-sheet' +
           (pageSpec.fullBleed ? ' full-bleed' : '') +
           (pageSpec.comicP1 ? ' comic-p1-sheet' : '') +
-          (pageSpec.comicP2 ? ' comic-p2-sheet' : '') +
+          (pageSpec.comicP4 ? ' comic-p4-sheet' : '') +
+          (pageSpec.comicP5 ? ' comic-p5-sheet' : '') +
           (pageSpec.fitPanels ? ' fit-panels-sheet' : '');
 
         const container = document.createElement('div');
         container.className =
           'panels-container' +
           (pageSpec.comicP1 ? ' comic-p1-panels' : '') +
-          (pageSpec.comicP2 ? ' comic-p2-panels' : '') +
+          (pageSpec.comicP4 || pageSpec.comicP5 ? ' comic-p2-panels' : '') +
           (pageSpec.fitPanels ? ' fit-panels' : '');
         pageSpec.panels.forEach((p) => {
           container.appendChild(createMediaPanel(p, idx, videoCtrl));
