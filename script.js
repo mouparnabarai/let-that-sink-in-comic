@@ -74,11 +74,22 @@
     },
     {
       id: 'page-4',
-      label: 'Page 4',
+      label: 'Page 6',
+      comicP1: true,
       panels: [
-        { type: 'video', src: 'assets/page 4.1.mp4', flex: 15, loop: true },
-        { type: 'video', src: 'assets/page 4.2.mp4', flex: 23.5, loop: true },
-        { type: 'video', src: 'assets/page 4.3.mp4', flex: 12, loop: true }
+        { type: 'video', src: 'assets/page 4 panel 1.mp4', flex: 746, aspectRatio: '1920 / 746', loop: true },
+        { type: 'video', src: 'assets/page 4 panel 2.mp4', flex: 1116, aspectRatio: '1920 / 1116', loop: true },
+        { type: 'video', src: 'assets/page 4 panel 3.mp4', flex: 580, aspectRatio: '1920 / 580', loop: true }
+      ]
+    },
+    {
+      id: 'page-5-panels',
+      label: 'Page 7',
+      comicP7: true,
+      panels: [
+        { type: 'video', src: 'assets/page 5 panel 1.mp4', flex: 766, loop: true },
+        { type: 'video', src: 'assets/page 5 panel 2.mp4', flex: 1110, loop: true },
+        { type: 'video', src: 'assets/page 5 panel 3 text.mp4', flex: 910, loop: true }
       ]
     },
     {
@@ -1000,13 +1011,14 @@
           (pageSpec.comicP1 ? ' comic-p1-sheet' : '') +
           (pageSpec.comicP4 ? ' comic-p4-sheet' : '') +
           (pageSpec.comicP5 ? ' comic-p5-sheet' : '') +
+          (pageSpec.comicP7 ? ' comic-p7-sheet' : '') +
           (pageSpec.fitPanels ? ' fit-panels-sheet' : '');
 
         const container = document.createElement('div');
         container.className =
           'panels-container' +
           (pageSpec.comicP1 ? ' comic-p1-panels' : '') +
-          (pageSpec.comicP4 || pageSpec.comicP5 ? ' comic-p2-panels' : '') +
+          (pageSpec.comicP4 || pageSpec.comicP5 || pageSpec.comicP7 ? ' comic-p2-panels' : '') +
           (pageSpec.fitPanels ? ' fit-panels' : '');
         pageSpec.panels.forEach((p) => {
           container.appendChild(createMediaPanel(p, idx, videoCtrl));
