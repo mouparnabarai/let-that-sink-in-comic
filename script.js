@@ -100,18 +100,9 @@
     },
     {
       id: 'page-5',
-      label: 'Page 5',
+      label: 'Page 8',
       fullBleed: true,
       panels: [{ type: 'video', src: 'assets/page 5.mp4', loop: true }]
-    },
-    {
-      id: 'page-6',
-      label: 'Page 6',
-      panels: [
-        { type: 'video', src: 'assets/page 6.1.mp4', flex: 14, loop: true },
-        { type: 'video', src: 'assets/page 6.2.mp4', flex: 20.5, loop: true },
-        { type: 'video', src: 'assets/page 6.3.mp4', flex: 15, loop: true }
-      ]
     },
     {
       id: 'page-7',

@@ -172,7 +172,7 @@ html, body {
 }
 
 .a3-sheet.comic-p7-sheet .panel-box:nth-child(3) {
-  transform: translateY(-1cm);
+  transform: translateY(-1.1cm);
   z-index: 2;
 }
 
