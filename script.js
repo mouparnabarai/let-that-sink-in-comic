@@ -88,7 +88,13 @@
       comicP7: true,
       panels: [
         { type: 'video', src: 'assets/page 5 panel 1.mp4', flex: 766, loop: true },
-        { type: 'image', src: 'assets/page 5 panel 2.gif', flex: 1110, contain: true },
+        {
+          type: 'gif-toggle',
+          src: 'assets/page 5 panel 2.gif',
+          posterSrc: 'assets/page 5 panel 2 poster.png',
+          flex: 1110,
+          contain: true
+        },
         { type: 'video', src: 'assets/page 5 panel 3 text.mp4', flex: 910, loop: true }
       ]
     },
@@ -976,6 +982,57 @@
     if (panelSpec.type === 'video') {
       const { video, btn } = createVideoWithButton(panelSpec.src, pageIndex, videoCtrl, panelSpec.loop);
       box.appendChild(video);
+      box.appendChild(btn);
+    } else if (panelSpec.type === 'gif-toggle') {
+      const posterEncoded = encodeURI(panelSpec.posterSrc);
+      const gifEncoded = encodeURI(panelSpec.src);
+
+      const img = document.createElement('img');
+      img.className = 'panel-image' + (panelSpec.contain ? ' contain' : '');
+      img.alt = '';
+      img.decoding = 'async';
+      img.draggable = false;
+      videoCtrl.imageEntries.push({ img, pageIndex, src: posterEncoded });
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'panel-play-btn';
+      btn.setAttribute('aria-label', 'Play animation');
+      const iconImg = document.createElement('img');
+      iconImg.className = 'play-btn-icon';
+      iconImg.src = PLAY_ICON_SRC;
+      iconImg.alt = '';
+      iconImg.draggable = false;
+      btn.appendChild(iconImg);
+
+      let playing = false;
+      const stopGif = () => {
+        if (!playing) return;
+        playing = false;
+        img.src = posterEncoded;
+        iconImg.src = PLAY_ICON_SRC;
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-label', 'Play animation');
+      };
+
+      videoCtrl.stopCallbacks.push(stopGif);
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (playing) {
+          stopGif();
+        } else {
+          videoCtrl.pauseAllExcept(null);
+          playing = true;
+          img.src = gifEncoded + '?t=' + Date.now();
+          iconImg.src = PAUSE_ICON_SRC;
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-label', 'Pause animation');
+        }
+      });
+
+      box.appendChild(img);
       box.appendChild(btn);
     } else {
       const encodedSrc = encodeURI(panelSpec.src);

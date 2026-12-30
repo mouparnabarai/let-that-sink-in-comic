@@ -167,6 +167,7 @@ html, body {
 }
 
 .a3-sheet.comic-p7-sheet .panel-box:nth-child(2) {
+  transform: scale(1.005);
   z-index: 5;
 }
 
