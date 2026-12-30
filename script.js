@@ -88,7 +88,7 @@
       comicP7: true,
       panels: [
         { type: 'video', src: 'assets/page 5 panel 1.mp4', flex: 766, loop: true },
-        { type: 'video', src: 'assets/page 5 panel 2.mp4', flex: 1110, loop: true },
+        { type: 'image', src: 'assets/page 5 panel 2.gif', flex: 1110, contain: true },
         { type: 'video', src: 'assets/page 5 panel 3 text.mp4', flex: 910, loop: true }
       ]
     },
