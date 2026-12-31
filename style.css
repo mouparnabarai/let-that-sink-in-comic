@@ -49,9 +49,12 @@ html, body {
   touch-action: none;
 }
 
-/* A3 Portrait (1 : 1.41421356) */
+/* A3 Portrait (1 : 1.41421356) — container-type: size makes all spacing/offsets identical on laptop, tablet, and phone */
 .comic-book {
   position: relative;
+  container-type: size;
+  --cm: 4.31cqh;
+  --u: 0.161cqw;
   height: min(calc(100dvh - 24px), calc((100vw - 24px) * 1.41421356));
   width: min(calc((100dvh - 24px) / 1.41421356), calc(100vw - 24px));
   box-shadow:
@@ -162,17 +165,21 @@ html, body {
 }
 
 .a3-sheet.comic-p7-sheet .panel-box:nth-child(1) {
-  transform: translateY(0.8cm);
+  transform: translateY(calc(0.8 * var(--cm)));
   z-index: 1;
 }
 
 .a3-sheet.comic-p7-sheet .panel-box:nth-child(2) {
-  transform: translateY(-0.1cm) scale(1.005);
+  transform: translateY(calc(-0.1 * var(--cm))) scale(1.005);
   z-index: 5;
 }
 
+.a3-sheet.comic-p7-sheet .panel-box:nth-child(2) .panel-play-btn {
+  bottom: calc(10 * var(--u) + 1 * var(--cm));
+}
+
 .a3-sheet.comic-p7-sheet .panel-box:nth-child(3) {
-  transform: translateY(-1.1cm);
+  transform: translateY(calc(-1.1 * var(--cm)));
   z-index: 2;
 }
 
@@ -500,11 +507,11 @@ html, body {
    ========================================================================== */
 .panel-play-btn {
   position: absolute;
-  bottom: 10px;
-  left: calc(10px + 0.4cm);
+  bottom: calc(10 * var(--u));
+  left: calc(10 * var(--u) + 0.4 * var(--cm));
   right: auto;
-  width: 0.5cm;
-  height: 0.5cm;
+  width: calc(0.5 * var(--cm));
+  height: calc(0.5 * var(--cm));
   padding: 0;
   background: transparent;
   border: none;
@@ -542,12 +549,12 @@ html, body {
   filter: invert(1);
 }
 
-/* Full-bleed pages keep bottom-left play button clear of the 26px corner turn grip */
+/* Full-bleed pages keep bottom-left play button clear of the corner turn grip */
 .a3-sheet.full-bleed .panel-play-btn,
 .page8-stage .panel-play-btn,
 .page9-stage .panel-play-btn {
-  bottom: 12px;
-  left: calc(34px + 0.4cm);
+  bottom: calc(12 * var(--u));
+  left: calc(34 * var(--u) + 0.4 * var(--cm));
   right: auto;
 }
 
@@ -572,12 +579,12 @@ html, body {
   z-index: 1;
 }
 
-/* page 15.1.mp4 at top-left: 1cm from top, 2cm from left */
+/* page 15.1.mp4 at top-left: 1cm from top, 2cm from left (proportional across all devices) */
 .page15-panel-1 {
   position: absolute;
-  top: 1cm;
-  left: 2cm;
-  width: min(62%, calc(100% - 2.6cm));
+  top: var(--cm);
+  left: calc(2 * var(--cm));
+  width: min(62%, calc(100% - 2.6 * var(--cm)));
   aspect-ratio: 2500 / 950;
   z-index: 10;
   overflow: hidden;
@@ -591,10 +598,10 @@ html, body {
   background: transparent;
 }
 
-/* Play button for page 15.1.mp4: 3cm from top, shifted 1cm left -> 3cm from left of the page */
+/* Play button for page 15.1.mp4: 3cm from top, 3cm from left of the page */
 .page15-stage .page15-play-btn {
-  top: 3cm;
-  left: 3cm;
+  top: calc(3 * var(--cm));
+  left: calc(3 * var(--cm));
   bottom: auto;
   right: auto;
   z-index: 50;
@@ -603,9 +610,9 @@ html, body {
 /* page 15.3.gif at bottom-right with decent spacing, slides up on button press */
 .page15-gif-box {
   position: absolute;
-  bottom: 1.2cm;
-  right: 1.2cm;
-  width: min(62%, calc(100% - 2.4cm));
+  bottom: calc(1.2 * var(--cm));
+  right: calc(1.2 * var(--cm));
+  width: min(62%, calc(100% - 2.4 * var(--cm)));
   aspect-ratio: 2500 / 1850;
   z-index: 15;
   pointer-events: none;
@@ -731,7 +738,7 @@ html, body {
 .corner-bl { bottom: 0; left: 0; }
 .corner-tl { top: 0;    left: 0; }
 
-/* Mobile phone & compact tablet polish */
+/* Mobile phone & compact tablet: keep exact laptop proportions, only tighten outer stage padding */
 @media (max-width: 600px) {
   .reading-stage {
     padding:
@@ -744,30 +751,5 @@ html, body {
   .comic-book {
     height: min(calc(100dvh - 12px), calc((100vw - 12px) * 1.41421356));
     width: min(calc((100dvh - 12px) / 1.41421356), calc(100vw - 12px));
-  }
-
-  .p8-reset-btn,
-  .p8-scroll-up-btn,
-  .page15-slide-up-btn {
-    width: clamp(40px, 1.35cm, 54px);
-    height: 24px;
-    font-size: 11px;
-  }
-
-  .page15-panel-1 {
-    top: 6%;
-    left: 8%;
-    width: 68%;
-  }
-
-  .page15-stage .page15-play-btn {
-    top: 16%;
-    left: 14%;
-  }
-
-  .page15-gif-box {
-    bottom: 8%;
-    right: 6%;
-    width: 68%;
   }
 }
